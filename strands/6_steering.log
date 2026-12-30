@@ -1,0 +1,4 @@
+[True] counter=1 ["['a.txt']"] | model told: [[('success', 'Deleted')]] 
+[False] counter=0 [] | model told: [[('error', 'Manual approval denied: needs a person')]] 
+['no'] counter=1 ["['a.txt']"] | model told: [[('success', 'Deleted')]] 
+['n'] counter=1 ["['a.txt']"] | model told: [[('success', 'Deleted')]] 

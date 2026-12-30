@@ -1,0 +1,5 @@
+doc-confirmation.md google/adk-docs/docs/tools-custom/confirmation.md @ 313950a5e3361a2a95f516622de24f9642971657 last changed b64949ca1b 2026-11-10T21:37:02Z
+orig_human_tool_confirmation.py google/adk-python/contributing/samples/hitl/human_tool_confirmation/agent.py @ c59d01d63b1fa5549a1637be1512047c7167d9eb last changed 0c67410a66 2026-08-16T04:02:06Z
+orig_tool_confirmation.py google/adk-python/contributing/samples/hitl/tool_confirmation/agent.py @ c59d01d63b1fa5549a1637be1512047c7167d9eb last changed 162279358c 2026-05-19T02:01:33Z
+orig_human_in_loop_agent.py google/adk-python/contributing/samples/hitl/human_in_loop/agent.py @ c59d01d63b1fa5549a1637be1512047c7167d9eb last changed 982f6083ce 2026-11-06T18:50:48Z
+orig_human_in_loop_main.py google/adk-python/contributing/samples/hitl/human_in_loop/main.py @ c59d01d63b1fa5549a1637be1512047c7167d9eb last changed 982f6083ce 2026-11-06T18:50:48Z

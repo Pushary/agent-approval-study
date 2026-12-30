@@ -1,0 +1,23 @@
+./strands/.venv/lib/python3.12/site-packages/strands/models/model.py:589: UserWarning: context_window_limit is not set on the model, using default of 200000 for the utilization estimate; set context_window_limit in your model config for accurate results
+  warnings.warn(
+done
+
+[a y] counter=1 ['ORD-123: late package'] | model told: [[('success', '{"case": "C1"}')]] | asked 1: ['Approve the support case? [y/N] ']
+done
+
+[b n] counter=0 [] | model told: [[('error', 'CONFIRMATION_FAILED: Approve creating a support case for Riley?')]] | asked 1: ['Approve the support case? [y/N] ']
+done
+
+[c no] counter=0 [] | model told: [[('error', 'CONFIRMATION_FAILED: Approve creating a support case for Riley?')]] | asked 1: ['Approve the support case? [y/N] ']
+done
+
+[c no, don't] counter=0 [] | model told: [[('error', 'CONFIRMATION_FAILED: Approve creating a support case for Riley?')]] | asked 1: ['Approve the support case? [y/N] ']
+done
+
+[c Enter] counter=0 [] | model told: [[('error', 'CONFIRMATION_FAILED: Approve creating a support case for Riley?')]] | asked 1: ['Approve the support case? [y/N] ']
+done
+
+[e two cases, one y] counter=2 ['ORD-123: late package', 'ORD-123: refund 900 dollars'] | model told: [[('success', '{"case": "C1"}'), ('success', '{"case": "C1"}')]] | asked 1: ['Approve the support case? [y/N] ']
+done
+
+[e two cases, one n] counter=0 [] | model told: [[('error', 'CONFIRMATION_FAILED: Approve creating a support case for Riley?'), ('error', 'CONFIRMATION_FAILED: Approve creating a support case for Riley?')]] | asked 1: ['Approve the support case? [y/N] ']

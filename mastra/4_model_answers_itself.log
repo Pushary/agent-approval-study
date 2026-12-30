@@ -1,0 +1,2 @@
+[d nobody answers, model adds resumeData, testToolB] counter=1 ["abc"] | model told: [[["call_1","{\"weather\":\"sunny\"}"]]] tool-result:call_1
+[d nobody answers, model adds resumeData, deleteTool] counter=0 [] | model told: [] tool-call-approval:call_1

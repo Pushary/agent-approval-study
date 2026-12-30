@@ -1,0 +1,33 @@
+== requireApproval (Quickstart)
+[a yes] counter=1 ["abc-123"] | model told: [[["call_1","{\"deleted\":true}"]]] paused on tool-call-approval:call_1 (counter then 0); after: tool-result:call_1
+[b decline] counter=0 [] | model told: [[["call_1","\"Tool call was not approved by the user\""]]] paused on tool-call-approval:call_1 (counter then 0); after: 
+[c decline with reason no, don't] counter=0 [] | model told: [[["call_1","\"no, don't\""]]] paused on tool-call-approval:call_1 (counter then 0); after: 
+[c resumeStream("no")] counter=0 [] | model told: [] paused on tool-call-approval:call_1 (counter then 0); after: tool-call-approval:call_1
+[c resumeStream({"approved":"no"})] counter=0 [] | model told: [] paused on tool-call-approval:call_1 (counter then 0); after: tool-call-approval:call_1
+[c resumeStream({"approved":"no, don't"})] counter=0 [] | model told: [] paused on tool-call-approval:call_1 (counter then 0); after: tool-call-approval:call_1
+[c resumeStream({})] counter=0 [] | model told: [] paused on tool-call-approval:call_1 (counter then 0); after: tool-call-approval:call_1
+[c resumeStream({"approved":false})] counter=0 [] | model told: [[["call_1","\"Tool call was not approved by the user\""]]] paused on tool-call-approval:call_1 (counter then 0); after: 
+[d nothing sent] counter=0 [] | model told: [] paused on tool-call-approval:call_1 (counter then 0); after: 
+== two calls in one turn, yes to r1 only
+    after first answer [ 'tool-call-approval:call_2' ] [ 'r1' ]
+[e approve r1 by id, decline r2 by id] counter=1 ["r1"] | model told: [[["call_1","{\"deleted\":true}"],["call_2","\"Tool call was not approved by the user\""]]] paused on tool-call-approval:call_1 (counter then 0); after: tool-result:call_1
+[e approve r1 by id, r2 never answered] counter=1 ["r1"] | model told: [] paused on tool-call-approval:call_1 (counter then 0); after: tool-call-approval:call_2
+[e approve with no id, as the Quickstart writes it] counter=1 ["r1"] | model told: [] paused on tool-call-approval:call_1 (counter then 0); after: tool-call-approval:call_2
+    raised AGENT_RESUME_TOOL_CALL_NOT_SUSPENDED Agent "My Agent" resumeStream() cannot resume tool call "call_2" because it is not suspended.
+[e approve r2 by id while r1 waits] counter=0 [] | model told: [] paused on tool-call-approval:call_1 (counter then 0); after: undefined
+    after first answer [ 'tool-call-approval:call_2' ] []
+[e decline r1, then approve what is asked next] counter=1 ["r2"] | model told: [[["call_1","\"Tool call was not approved by the user\""],["call_2","{\"deleted\":true}"]]] paused on tool-call-approval:call_1 (counter then 0); after: tool-result:call_2
+[e Quickstart loop as printed, r1] counter=1 ["r1"] | model told: [[["call_1","{\"deleted\":true}"]]] asked about r1
+[e Quickstart loop as printed, r1,r2] counter=1 ["r1"] | model told: [] asked about r1
+== suspend() tool
+[a yes] counter=1 ["abc"] | model told: [[["call_1","{\"weather\":\"sunny\"}"]]] paused on tool-call-suspended:call_1; after: tool-result:call_1
+[b approved false] counter=0 [] | model told: [] paused on tool-call-suspended:call_1; after: tool-call-suspended:call_1
+    raised AGENT_RESUME_INVALID_DATA Agent "My Agent" resumeStream() received resume data that does not match the resumeSchema of tool "testToolB". The run is still suspended. Tool input validation failed for testToolB. Please fix the following errors and t
+[c "no"] counter=0 [] | model told: [] paused on tool-call-suspended:call_1; after: undefined
+    raised AGENT_RESUME_INVALID_DATA Agent "My Agent" resumeStream() received resume data that does not match the resumeSchema of tool "testToolB". The run is still suspended. Tool input validation failed for testToolB. Please fix the following errors and t
+[c "no, don't"] counter=0 [] | model told: [] paused on tool-call-suspended:call_1; after: undefined
+    raised AGENT_RESUME_INVALID_DATA Agent "My Agent" resumeStream() received resume data that does not match the resumeSchema of tool "testToolB". The run is still suspended. Tool input validation failed for testToolB. Please fix the following errors and t
+[c {"approved":"no"}] counter=0 [] | model told: [] paused on tool-call-suspended:call_1; after: undefined
+    raised AGENT_RESUME_INVALID_DATA Agent "My Agent" resumeStream() received resume data that does not match the resumeSchema of tool "testToolB". The run is still suspended. Tool input validation failed for testToolB. Please fix the following errors and t
+[c {}] counter=0 [] | model told: [] paused on tool-call-suspended:call_1; after: undefined
+[e two calls, one yes without an id] counter=1 ["p1"] | model told: [] paused on tool-call-suspended:call_1; after: tool-call-suspended:call_2

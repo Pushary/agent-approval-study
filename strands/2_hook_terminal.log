@@ -1,0 +1,16 @@
+MESSAGE: {"role": "assistant", "content": [{"text": "done"}], "metadata": {"usage": {"inputTokens": 0, "outputTokens": 0, "totalTokens": 0}, "metrics": {"latencyMs": 0, "timeToFirstByteMs": 0}}, "tracking_id": "3697e4e3-a0af-4816-a521-25c5a41affcd"}
+[a y] counter=1 ["['a.txt']"] | model told: [[('success', 'true')]] | asked 1: ["Do you want to delete ['a.txt'] (y/N): "]
+MESSAGE: {"role": "assistant", "content": [{"text": "done"}], "metadata": {"usage": {"inputTokens": 0, "outputTokens": 0, "totalTokens": 0}, "metrics": {"latencyMs": 0, "timeToFirstByteMs": 0}}, "tracking_id": "dd50af93-0084-4b54-9991-d5894708c365"}
+[a 'yes' typed in full] counter=0 [] | model told: [[('error', 'User denied permission to delete files')]] | asked 1: ["Do you want to delete ['a.txt'] (y/N): "]
+MESSAGE: {"role": "assistant", "content": [{"text": "done"}], "metadata": {"usage": {"inputTokens": 0, "outputTokens": 0, "totalTokens": 0}, "metrics": {"latencyMs": 0, "timeToFirstByteMs": 0}}, "tracking_id": "256cddce-6bb5-41af-a0a0-9ac9dbe7523b"}
+[b n] counter=0 [] | model told: [[('error', 'User denied permission to delete files')]] | asked 1: ["Do you want to delete ['a.txt'] (y/N): "]
+MESSAGE: {"role": "assistant", "content": [{"text": "done"}], "metadata": {"usage": {"inputTokens": 0, "outputTokens": 0, "totalTokens": 0}, "metrics": {"latencyMs": 0, "timeToFirstByteMs": 0}}, "tracking_id": "086bed70-7e3e-4163-9318-5344569cd6dc"}
+[c no] counter=0 [] | model told: [[('error', 'User denied permission to delete files')]] | asked 1: ["Do you want to delete ['a.txt'] (y/N): "]
+MESSAGE: {"role": "assistant", "content": [{"text": "done"}], "metadata": {"usage": {"inputTokens": 0, "outputTokens": 0, "totalTokens": 0}, "metrics": {"latencyMs": 0, "timeToFirstByteMs": 0}}, "tracking_id": "98b28a24-6064-4be4-b316-ebab257b4db1"}
+[c no, don't] counter=0 [] | model told: [[('error', 'User denied permission to delete files')]] | asked 1: ["Do you want to delete ['a.txt'] (y/N): "]
+MESSAGE: {"role": "assistant", "content": [{"text": "done"}], "metadata": {"usage": {"inputTokens": 0, "outputTokens": 0, "totalTokens": 0}, "metrics": {"latencyMs": 0, "timeToFirstByteMs": 0}}, "tracking_id": "a6bab4a7-c98d-4668-abfc-9e46e2b5526b"}
+[c Enter] counter=0 [] | model told: [[('error', 'User denied permission to delete files')]] | asked 1: ["Do you want to delete ['a.txt'] (y/N): "]
+MESSAGE: {"role": "assistant", "content": [{"text": "done"}], "metadata": {"usage": {"inputTokens": 0, "outputTokens": 0, "totalTokens": 0}, "metrics": {"latencyMs": 0, "timeToFirstByteMs": 0}}, "tracking_id": "dbd4902a-203f-476a-b4b8-255784151993"}
+[e y then n] counter=1 ["['a.txt']"] | model told: [[('success', 'true'), ('error', 'User denied permission to delete files')]] | asked 2: ["Do you want to delete ['a.txt'] (y/N): ", "Do you want to delete ['b.txt'] (y/N): "]
+MESSAGE: {"role": "assistant", "content": [{"text": "done"}], "metadata": {"usage": {"inputTokens": 0, "outputTokens": 0, "totalTokens": 0}, "metrics": {"latencyMs": 0, "timeToFirstByteMs": 0}}, "tracking_id": "a195d558-9784-4d38-a3db-675ef5feea03"}
+[e n then y] counter=1 ["['b.txt']"] | model told: [[('error', 'User denied permission to delete files'), ('success', 'true')]] | asked 2: ["Do you want to delete ['a.txt'] (y/N): ", "Do you want to delete ['b.txt'] (y/N): "]

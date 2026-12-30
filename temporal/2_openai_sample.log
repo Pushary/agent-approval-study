@@ -1,0 +1,17 @@
+time=2026-12-30T12:49:04.993 level=WARN msg="Cluster Id in Cluster Metadata config is not a valid uuid. Generating a new Cluster Id" component=metadata-initializer
+Temporal CLI 1.11.0 (Server 1.33.0, UI 2.61.0)
+
+Temporal Server:      localhost:57580
+Temporal Persistence: in-memory
+Temporal Metrics:     http://localhost:57587/metrics
+(node:67698) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[a] result {"text":"done"} | counter 1 ["a one"] | model told [["did: one"]]
+[a-client-order] result {"text":"done"} | counter 1 ["a-client-order one"] | model told [["did: one"]]
+[e] result {"text":"done"} | counter 2 ["e one","e two"] | model told [["did: one","did: two"]]
+[b-cancel] result ended: Workflow canceled | counter 0 [] | model told []
+[b-reject-signal] result STILL WAITING | counter 0 [] | model told []
+[d] nobody answers, worker stopped: status RUNNING | timers in history 0 | counter 0
+[d] new worker, still nobody: status RUNNING | counter 0
+[d] then approve: counter 1 | model told [["did: one"]]
+npx ts-node -T src/human-approval/study.ts  14.14s user 2.89s system 47% cpu 36.022 total

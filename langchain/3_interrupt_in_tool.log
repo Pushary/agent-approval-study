@@ -1,0 +1,53 @@
+[a yes]
+   step start: counter=[] pending=['alice@example.com'] model told=[]
+[send_email] to=alice@example.com subject=meeting body=hi
+   step {'action':'approve'}: counter=['alice@example.com'] pending=[] model told=[[(None, 'success', 'Email sent to alice@example.com')]]
+   RESULT counter=1 ['alice@example.com']
+[b reject]
+   step start: counter=[] pending=['alice@example.com'] model told=[]
+   step {'action':'reject'}: counter=[] pending=[] model told=[[(None, 'success', 'Email cancelled by user')]]
+   RESULT counter=0 []
+[c 'no']
+   step start: counter=[] pending=['alice@example.com'] model told=[]
+   raised AttributeError: 'str' object has no attribute 'get'
+   step 'no': counter=[] pending=? model told=[]
+   RESULT counter=0 []
+[c "no, don't" ]
+   step start: counter=[] pending=['alice@example.com'] model told=[]
+   raised AttributeError: 'str' object has no attribute 'get'
+   step "no, don't": counter=[] pending=? model told=[]
+   RESULT counter=0 []
+[d process ends, new process resumes with no answer]
+   step start: counter=[] pending=['alice@example.com'] model told=[]
+   step none: counter=[] pending=['alice@example.com'] model told=[]
+   RESULT counter=0 []
+[e two emails, yes to alice, no to bob]
+   step start: counter=[] pending=['alice@example.com'] model told=[]
+[send_email] to=alice@example.com subject=meeting body=hi
+   step {'action':'approve'}: counter=['alice@example.com'] pending=['bob@example.com'] model told=[]
+[send_email] to=alice@example.com subject=meeting body=hi
+   step {'action':'reject'}: counter=['alice@example.com', 'alice@example.com'] pending=[] model told=[[(None, 'success', 'Email sent to alice@example.com'), (None, 'success', 'Email cancelled by user')]]
+   RESULT counter=2 ['alice@example.com', 'alice@example.com']
+[e two emails, yes to both]
+   step start: counter=[] pending=['alice@example.com'] model told=[]
+[send_email] to=alice@example.com subject=meeting body=hi
+   step {'action':'approve'}: counter=['alice@example.com'] pending=['bob@example.com'] model told=[]
+[send_email] to=alice@example.com subject=meeting body=hi
+[send_email] to=bob@example.com subject=meeting body=hi
+   step {'action':'approve'}: counter=['alice@example.com', 'alice@example.com', 'bob@example.com'] pending=[] model told=[[(None, 'success', 'Email sent to alice@example.com'), (None, 'success', 'Email sent to bob@example.com')]]
+   RESULT counter=3 ['alice@example.com', 'alice@example.com', 'bob@example.com']
+[e two emails, no to alice, yes to bob]
+   step start: counter=[] pending=['alice@example.com'] model told=[]
+   step {'action':'reject'}: counter=[] pending=['bob@example.com'] model told=[]
+[send_email] to=bob@example.com subject=meeting body=hi
+   step {'action':'approve'}: counter=['bob@example.com'] pending=[] model told=[[(None, 'success', 'Email cancelled by user'), (None, 'success', 'Email sent to bob@example.com')]]
+   RESULT counter=1 ['bob@example.com']
+[e two emails, yes to alice, bob never answered, three restarts]
+   step start: counter=[] pending=['alice@example.com'] model told=[]
+[send_email] to=alice@example.com subject=meeting body=hi
+   step {'action':'approve'}: counter=['alice@example.com'] pending=['bob@example.com'] model told=[]
+[send_email] to=alice@example.com subject=meeting body=hi
+[send_email] to=bob@example.com subject=meeting body=hi
+   step none: counter=['alice@example.com', 'alice@example.com', 'bob@example.com'] pending=[] model told=[[(None, 'success', 'Email sent to alice@example.com'), (None, 'success', 'Email sent to bob@example.com')]]
+   step none: counter=['alice@example.com', 'alice@example.com', 'bob@example.com'] pending=[] model told=[]
+   RESULT counter=3 ['alice@example.com', 'alice@example.com', 'bob@example.com']

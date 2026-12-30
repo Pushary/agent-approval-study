@@ -1,0 +1,30 @@
+                 pydantic-ai v2.85.0 • Python 3.12.12
+
+      / \        agent: agent • model: function:function:fake: • output: str | DeferredToolRequests
+     /   \         tools: 2 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: uvx logfire-cli wizard --task pydantic-ai
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+[unchanged example: yes to .env, no to the delete (a, b, e)] counter=2 ['update README.md', 'update .env'] | model told: [[('delete_file', 'Deleting files is not allowed', 'denied'), ('update_file', "File 'README.md' updated: 'Hello, world!'", 'success'), ('update_file', "File '.env' updated: ''", 'success')]] 
+[a yes to both] counter=3 ['update README.md', 'update .env', 'delete __init__.py'] | model told: [[('delete_file', "File '__init__.py' deleted", 'success'), ('update_file', "File 'README.md' updated: 'Hello, world!'", 'success'), ('update_file', "File '.env' updated: ''", 'success')]] | output str
+[b False to both] counter=1 ['update README.md'] | model told: [[('delete_file', 'The tool call was denied.', 'denied'), ('update_file', "File 'README.md' updated: 'Hello, world!'", 'success'), ('update_file', 'The tool call was denied.', 'denied')]] | output str
+[b ToolDenied] counter=1 ['update README.md'] | model told: [[('delete_file', 'no', 'denied'), ('update_file', "File 'README.md' updated: 'Hello, world!'", 'success'), ('update_file', 'no', 'denied')]] | output str
+   raised UserError: Invalid approval result for tool call 'delete_file': expected `bool`, `ToolApproved`, or `ToolDenied`
+[c the typed text 'no' put in as the decision] counter=1 ['update README.md'] | model told: [] | output None
+   raised UserError: Invalid approval result for tool call 'delete_file': expected `bool`, `ToolApproved`, or `ToolDenied`
+[c 'yes' as text] counter=1 ['update README.md'] | model told: [] | output None
+   raised UserError: Invalid approval result for tool call 'delete_file': expected `bool`, `ToolApproved`, or `ToolDenied`
+[None] counter=1 ['update README.md'] | model told: [] | output None
+   raised UserError: Cannot provide a new user prompt when the message history contains unprocessed tool calls. Run the agent with this message history and no new prompt to execute the calls, pass `deferred_tool_results` if they were deferred, or call
+[d resume with no answers and a new message] counter=1 ['update README.md'] | model told: [] | output None
+[d resume with nothing] counter=1 ['update README.md'] | model told: [] | output DeferredToolRequests
+   raised UserError: Tool call results need to be provided for all deferred tool calls. Expected: {'dotenv', 'readme', 'delete_file'}, got: {'readme'}
+[d empty answers] counter=1 ['update README.md'] | model told: [] | output None
+   raised UserError: Tool call results need to be provided for all deferred tool calls. Expected: {'dotenv', 'readme', 'delete_file'}, got: {'readme', 'delete_file'}
+[e yes to the delete only, .env not answered] counter=1 ['update README.md'] | model told: [] | output None
+[e yes delete, no .env] counter=2 ['update README.md', 'delete __init__.py'] | model told: [[('delete_file', "File '__init__.py' deleted", 'success'), ('update_file', "File 'README.md' updated: 'Hello, world!'", 'success'), ('update_file', 'The tool call was denied.', 'denied')]] | output str
+   raised UserError: Tool call results need to be provided for all deferred tool calls. Expected: {'dotenv', 'readme', 'delete_file'}, got: {'ghost', 'dotenv', 'readme', 'delete_file'}
+[answer for a call that does not exist] counter=1 ['update README.md'] | model told: [] | output None

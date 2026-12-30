@@ -1,0 +1,36 @@
+memory, first answer as bare value, then invoke(None)
+  after yes to alice: sent=['alice'] pending=['send to bob?'] out=[]
+  after invoke(None): sent=['alice', 'alice', 'bob'] pending=[] out=[('alice', 'approve'), ('bob', 'approve')]
+memory, first answer as bare value, then new input
+  after yes to alice: sent=['alice'] pending=['send to bob?'] out=[]
+  after new input: sent=['alice'] pending=['send to alice?'] out=[]
+memory, first answer as bare value, then bare second answer 'reject'
+  after yes to alice: sent=['alice'] pending=['send to bob?'] out=[]
+  after bare second answer 'reject': sent=['alice', 'alice'] pending=[] out=[('alice', 'approve'), ('bob', 'reject')]
+memory, first answer as keyed by interrupt id, then invoke(None)
+  after yes to alice: sent=['alice'] pending=['send to bob?'] out=[]
+  after invoke(None): sent=['alice', 'alice'] pending=['send to bob?'] out=[]
+memory, first answer as keyed by interrupt id, then new input
+  after yes to alice: sent=['alice'] pending=['send to bob?'] out=[]
+  after new input: sent=['alice'] pending=['send to alice?'] out=[]
+memory, first answer as keyed by interrupt id, then bare second answer 'reject'
+  after yes to alice: sent=['alice'] pending=['send to bob?'] out=[]
+  after bare second answer 'reject': sent=['alice', 'alice'] pending=[] out=[('alice', 'approve'), ('bob', 'reject')]
+sqlite, first answer as bare value, then invoke(None)
+  after yes to alice: sent=['alice'] pending=['send to bob?'] out=[]
+  after invoke(None): sent=['alice', 'alice', 'bob'] pending=[] out=[('alice', 'approve'), ('bob', 'approve')]
+sqlite, first answer as bare value, then new input
+  after yes to alice: sent=['alice'] pending=['send to bob?'] out=[]
+  after new input: sent=['alice'] pending=['send to alice?'] out=[]
+sqlite, first answer as bare value, then bare second answer 'reject'
+  after yes to alice: sent=['alice'] pending=['send to bob?'] out=[]
+  after bare second answer 'reject': sent=['alice', 'alice'] pending=[] out=[('alice', 'approve'), ('bob', 'reject')]
+sqlite, first answer as keyed by interrupt id, then invoke(None)
+  after yes to alice: sent=['alice'] pending=['send to bob?'] out=[]
+  after invoke(None): sent=['alice', 'alice'] pending=['send to bob?'] out=[]
+sqlite, first answer as keyed by interrupt id, then new input
+  after yes to alice: sent=['alice'] pending=['send to bob?'] out=[]
+  after new input: sent=['alice'] pending=['send to alice?'] out=[]
+sqlite, first answer as keyed by interrupt id, then bare second answer 'reject'
+  after yes to alice: sent=['alice'] pending=['send to bob?'] out=[]
+  after bare second answer 'reject': sent=['alice', 'alice'] pending=[] out=[('alice', 'approve'), ('bob', 'reject')]

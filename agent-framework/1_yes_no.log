@@ -1,0 +1,18 @@
+--- not streaming
+[a y] counter=1 ['Seattle'] | model told: [[('c0', 'The weather in Seattle is clear and -5°C, with a humidity of 88%. Tomorrow will be snowing')]] | asked 1
+[a 'yes' in full] counter=0 [] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.')]] | asked 1
+[b n] counter=0 [] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.')]] | asked 1
+[c no] counter=0 [] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.')]] | asked 1
+[c no, don't] counter=0 [] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.')]] | asked 1
+[c Enter] counter=0 [] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.')]] | asked 1
+[e y then n] counter=1 ['Seattle'] | model told: [[('c0', 'The weather in Seattle is cloudy and 18°C, with a humidity of 88%. Tomorrow will be sunny '), ('c1', 'Error: Tool call invocation was rejected by user.')]] | asked 2
+[e n then y] counter=1 ['Paris'] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.'), ('c1', 'The weather in Paris is snowing and 13°C, with a humidity of 88%. Tomorrow will be sunny w')]] | asked 2
+--- streaming
+[a y] counter=1 ['Seattle'] | model told: [[('c0', 'The weather in Seattle is raining and -3°C, with a humidity of 88%. Tomorrow will be cloud')]] | asked 1
+[a 'yes' in full] counter=0 [] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.')]] | asked 1
+[b n] counter=0 [] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.')]] | asked 1
+[c no] counter=0 [] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.')]] | asked 1
+[c no, don't] counter=0 [] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.')]] | asked 1
+[c Enter] counter=0 [] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.')]] | asked 1
+[e y then n] counter=1 ['Seattle'] | model told: [[('c0', 'The weather in Seattle is cloudy and -5°C, with a humidity of 88%. Tomorrow will be rainin'), ('c1', 'Error: Tool call invocation was rejected by user.')]] | asked 2
+[e n then y] counter=1 ['Paris'] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.'), ('c1', 'The weather in Paris is snowing and -7°C, with a humidity of 88%. Tomorrow will be raining')]] | asked 2

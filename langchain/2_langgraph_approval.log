@@ -1,0 +1,21 @@
+(Interrupt(value={'question': 'Approve this action?', 'details': 'Transfer $500'}, id='d2ed7931fddaf8b0ec2a2bc9b2ca2290', response_schema=None),)
+approved
+[a True] counter=1
+(Interrupt(value={'question': 'Approve this action?', 'details': 'Transfer $500'}, id='128b4a421254d162e7a413fca1646280', response_schema=None),)
+rejected
+[b False] counter=0
+(Interrupt(value={'question': 'Approve this action?', 'details': 'Transfer $500'}, id='899dc1a993c6c1b7d4673caccf7ca82a', response_schema=None),)
+approved
+[c 'no'] counter=1
+(Interrupt(value={'question': 'Approve this action?', 'details': 'Transfer $500'}, id='ad2f6250717b8bc70a5a01aa31338741', response_schema=None),)
+approved
+[c "no, don't"] counter=1
+(Interrupt(value={'question': 'Approve this action?', 'details': 'Transfer $500'}, id='ad087e1f6cf7bfc36655c6e1d319c9b0', response_schema=None),)
+approved
+[c {'approved': False}] counter=1
+(Interrupt(value={'question': 'Approve this action?', 'details': 'Transfer $500'}, id='137a408dc94d6295b68c2fd585e8c8da', response_schema=None),)
+rejected
+[c empty text] counter=0
+(Interrupt(value={'question': 'Approve this action?', 'details': 'Transfer $500'}, id='7759e5935d310055377dc24ae7d532f1', response_schema=None),)
+pending
+[d resumed with no answer] counter=0

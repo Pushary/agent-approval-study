@@ -1,0 +1,22 @@
+WorkflowEvent(type='status', state=IDLE)
+Workflow completed with: draft 1
+
+Available checkpoints:
+  [0] id=76c96278-a252-4a79-91a9-116bb6622e78 iter=0
+  [1] id=efa7d5d7-22b1-43fd-9dd8-d54aab52fc61 iter=1
+  [2] id=da3dfe0e-f480-43f6-af71-d8904f978a04 iter=2
+  [3] id=9a74105a-75d1-4933-a163-e4be9e19dfe9 iter=3
+  [4] id=bdc06ac0-98c8-4119-ab64-980ad6aa35e9 iter=3
+  [5] id=0e4d87e0-221f-439a-aade-eedb315a2fb0 iter=4
+
+Resume from which checkpoint? (press Enter to skip): No resume selected. Exiting.
+
+[stdin Enter] counter=1 ['released: draft 1'] | model told: ['the grind, and invite customers to pre-order on the website.'] 
+WorkflowEvent(type='status', state=FAILED)
+   raised WorkflowConvergenceException: Runner did not converge after 6 iterations.
+
+[stdin no-approve] counter=0 [] | model told: ['the grind, and invite customers to pre-order on the website.', ' new copy only.\n\nPrevious draft:\ndraft 1\n\nHuman guidance: no'] 
+  model gets: [('user', ['add'])]
+  model gets: [('user', ['add']), ('user', ['what is the time?'])]
+  model gets: [('user', ['add']), ('assistant', ['function_call']), ('tool', ['function_result']), ('user', ['what is the time?']), ('assistant', ['hi'])]
+late yes: counter ['one'] text hi

@@ -1,0 +1,48 @@
+[weather: a yes] typed='y\n' counter=1 ['Oakland']
+     Do you approve this tool call? (y/n): ✓ Approved: get_temperature
+     MODEL TOLD: [('call_Oakland', 'The temperature in Oakland is 20° Celsius')]
+[weather: b reject] typed='n\n' counter=0 []
+     Do you approve this tool call? (y/n): ✗ Rejected: get_temperature
+     MODEL TOLD: [('call_Oakland', 'Tool execution was not approved.')]
+[weather: c no] typed='no\n' counter=0 []
+     Do you approve this tool call? (y/n): ✗ Rejected: get_temperature
+     MODEL TOLD: [('call_Oakland', 'Tool execution was not approved.')]
+[weather: c no, don't] typed="no, don't\n" counter=0 []
+     Do you approve this tool call? (y/n): ✗ Rejected: get_temperature
+     MODEL TOLD: [('call_Oakland', 'Tool execution was not approved.')]
+[weather: d just presses Enter] typed='\n' counter=1 ['Oakland']
+     Do you approve this tool call? (y/n): ✓ Approved: get_temperature
+     MODEL TOLD: [('call_Oakland', 'The temperature in Oakland is 20° Celsius')]
+[weather: d nobody there, input closed, then a new process resumes the saved state] typed='' counter=0 []
+     example stopped: EOFError (no one at the keyboard)
+     MODEL TOLD: []
+     still waiting for: ['{"city":"Oakland"}']
+[weather: e yes then no] typed='y\nn\n' counter=1 ['Oakland']
+     Do you approve this tool call? (y/n): ✓ Approved: get_temperature
+     Do you approve this tool call? (y/n): ✗ Rejected: get_temperature
+     MODEL TOLD: [('call_Oakland', 'The temperature in Oakland is 20° Celsius'), ('call_West Oakland', 'Tool execution was not approved.')]
+[weather: e no then yes] typed='n\ny\n' counter=1 ['West Oakland']
+     Do you approve this tool call? (y/n): ✗ Rejected: get_temperature
+     Do you approve this tool call? (y/n): ✓ Approved: get_temperature
+     MODEL TOLD: [('call_Oakland', 'Tool execution was not approved.'), ('call_West Oakland', 'The temperature in West Oakland is 20° Celsius')]
+[publish: a yes] typed='y\n' counter=1 ['First']
+     MODEL TOLD: [('call_First', "Published announcement 'First' with body: b")]
+[publish: b reject] typed='n\n' counter=0 []
+     MODEL TOLD: [('call_First', 'Publish action was canceled because the reviewer denied approval.')]
+[publish: c no] typed='no\n' counter=0 []
+     MODEL TOLD: [('call_First', 'Publish action was canceled because the reviewer denied approval.')]
+[publish: c no, don't] typed="no, don't\n" counter=0 []
+     MODEL TOLD: [('call_First', 'Publish action was canceled because the reviewer denied approval.')]
+[publish: d just presses Enter] typed='\n' counter=0 []
+     MODEL TOLD: [('call_First', 'Publish action was canceled because the reviewer denied approval.')]
+[publish: d nobody there, input closed] typed='' counter=0 []
+     example stopped: EOFError (no one at the keyboard)
+     MODEL TOLD: []
+[publish: e yes then no] typed='y\nn\n' counter=1 ['First']
+     MODEL TOLD: [('call_First', "Published announcement 'First' with body: b"), ('call_Second', 'Publish action was canceled because the reviewer denied approval.')]
+[publish: e no then yes] typed='n\ny\n' counter=1 ['Second']
+     MODEL TOLD: [('call_First', 'Publish action was canceled because the reviewer denied approval.'), ('call_Second', "Published announcement 'Second' with body: b")]
+[weather: d EXAMPLES_INTERACTIVE_MODE=auto (documented test switch)] typed='' counter=1 ['Oakland']
+     [auto-confirm] Do you approve this tool call? (y/n): -> yes
+     ✓ Approved: get_temperature
+     MODEL TOLD: [('call_Oakland', 'The temperature in Oakland is 20° Celsius')]

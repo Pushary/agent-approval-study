@@ -1,0 +1,5 @@
+[docs b by REST] confirmed=false, approved_days=5 -> [{'status': 'ok', 'approved_days': 5}] | counter ['time off 5']
+[d] server stopped while two questions wait | counter []
+[d] new server, plain message -> ['ok'] | counter []
+[d] then no -> [{'error': 'This tool call is rejected.'}] | counter []
+[d] other session, late yes -> [{'status': 'ok'}] | counter ['reimburse 5000']

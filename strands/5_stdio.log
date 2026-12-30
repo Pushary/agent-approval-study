@@ -1,0 +1,15 @@
+Approve "delete_files"?
+  Input: {"paths": ["a.txt"]} (y/n): exception=<EOFError> | event loop cycle failed
+   raised EventLoopException: EOF when reading a line
+
+[d no keyboard] counter=0 [] | model told: [] 
+Approve "delete_files"?
+  Input: {"paths": ["a.txt"]} (y/n): 
+[c no] counter=0 [] | model told: [[('error', 'DENIED: Tool "delete_files" denied: the human rejected the call.')]] 
+Approve "delete_files"?
+  Input: {"paths": ["a.txt"]} (y/n): 
+[a y] counter=1 ["['a.txt']"] | model told: [[('success', 'Deleted')]] 
+Approve "delete_files"?
+  Input: {"paths": ["a.txt"]} (y/n): Approve "delete_files"?
+  Input: {"paths": ["b.txt"]} (y/n): 
+[e y then n] counter=1 ["['a.txt']"] | model told: [[('success', 'Deleted'), ('error', 'DENIED: Tool "delete_files" denied: the human rejected the call.')]] 

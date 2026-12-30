@@ -1,0 +1,18 @@
+[run-generate.ts a yes] typed=["y"] counter=1 ["Berlin"] | model told: [["call_1",{"type":"json","value":{"location":"Berlin","temperature":68}}]] | exit 0 
+[run-generate.ts b reject] typed=["n"] counter=0 [] | model told: [["call_1",{"type":"execution-denied"}]] | exit 0 
+[run-generate.ts c] typed=["no"] counter=0 [] | model told: [["call_1",{"type":"execution-denied"}]] | exit 0 
+[run-generate.ts c] typed=["no, don't"] counter=0 [] | model told: [["call_1",{"type":"execution-denied"}]] | exit 0 
+[run-generate.ts d Enter] typed=[""] counter=0 [] | model told: [["call_1",{"type":"execution-denied"}]] | exit 0 
+[run-generate.ts d input closed] typed=[] counter=0 [] | model told:  | exit 0 
+[run-generate.ts e] typed=["y","n"] counter=1 ["Berlin"] | model told: [["call_1",{"type":"json","value":{"location":"Berlin","temperature":73}}],["call_2",{"type":"execution-denied"}]] | exit 0 
+[run-generate.ts e] typed=["n","y"] counter=1 ["Paris"] | model told: [["call_2",{"type":"json","value":{"location":"Paris","temperature":66}}],["call_1",{"type":"execution-denied"}]] | exit 0 
+[run-generate.ts e second never answered] typed=["y"] counter=0 [] | model told:  | exit 0 
+[run-agent.ts a yes] typed=["y"] counter=1 ["Berlin"] | model told: [["call_1",{"type":"json","value":{"location":"Berlin","temperature":72}}]] | exit 0 
+[run-agent.ts b reject] typed=["n"] counter=0 [] | model told: [["call_1",{"type":"execution-denied"}]] | exit 0 
+[run-agent.ts c] typed=["no"] counter=0 [] | model told: [["call_1",{"type":"execution-denied"}]] | exit 0 
+[run-agent.ts c] typed=["no, don't"] counter=0 [] | model told: [["call_1",{"type":"execution-denied"}]] | exit 0 
+[run-agent.ts d Enter] typed=[""] counter=0 [] | model told: [["call_1",{"type":"execution-denied"}]] | exit 0 
+[run-agent.ts d input closed] typed=[] counter=0 [] | model told:  | exit 0 
+[run-agent.ts e] typed=["y","n"] counter=1 ["Berlin"] | model told: [["call_1",{"type":"json","value":{"location":"Berlin","temperature":72}}],["call_2",{"type":"execution-denied"}]] | exit 0 
+[run-agent.ts e] typed=["n","y"] counter=1 ["Paris"] | model told: [["call_2",{"type":"json","value":{"location":"Paris","temperature":72}}],["call_1",{"type":"execution-denied"}]] | exit 0 
+[run-agent.ts e second never answered] typed=["y"] counter=0 [] | model told:  | exit 0 

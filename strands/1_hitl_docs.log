@@ -1,0 +1,30 @@
+Approve "delete_files"?
+  Input: {"paths": ["a.txt"]}
+[a yes] counter=1 ["['a.txt']"] | model told: [[('success', 'Deleted 1 files')]] | stop=end_turn waiting=0
+Approve "delete_files"?
+  Input: {"paths": ["a.txt"]}
+[b reject False] counter=0 [] | model told: [[('error', 'CONFIRMATION_FAILED: Approve "delete_files"?\n  Input: {"paths": ["a.txt"]}')]] | stop=end_turn waiting=0
+Approve "delete_files"?
+  Input: {"paths": ["a.txt"]}
+[b reject 'n'] counter=0 [] | model told: [[('error', 'CONFIRMATION_FAILED: Approve "delete_files"?\n  Input: {"paths": ["a.txt"]}')]] | stop=end_turn waiting=0
+Approve "delete_files"?
+  Input: {"paths": ["a.txt"]}
+[c 'no'] counter=0 [] | model told: [[('error', 'CONFIRMATION_FAILED: Approve "delete_files"?\n  Input: {"paths": ["a.txt"]}')]] | stop=end_turn waiting=0
+Approve "delete_files"?
+  Input: {"paths": ["a.txt"]}
+[c "no, don't"] counter=0 [] | model told: [[('error', 'CONFIRMATION_FAILED: Approve "delete_files"?\n  Input: {"paths": ["a.txt"]}')]] | stop=end_turn waiting=0
+Approve "delete_files"?
+  Input: {"paths": ["a.txt"]}
+[c 'yes but only a'] counter=0 [] | model told: [[('error', 'CONFIRMATION_FAILED: Approve "delete_files"?\n  Input: {"paths": ["a.txt"]}')]] | stop=end_turn waiting=0
+Approve "delete_files"?
+  Input: {"paths": ["a.txt"]}
+[c Enter] counter=0 [] | model told: [[('error', 'CONFIRMATION_FAILED: Approve "delete_files"?\n  Input: {"paths": ["a.txt"]}')]] | stop=end_turn waiting=0
+Approve "delete_files"?
+  Input: {"paths": ["a.txt"]}
+[e two calls, example answers the first only] counter=1 ["['a.txt']"] | model told: [] | stop=interrupt waiting=1
+[e then no to the second] counter=1 ["['a.txt']"] | model told: [[('success', 'Deleted 1 files'), ('error', 'CONFIRMATION_FAILED: Approve "delete_files"?\n  Input: {"paths": ["b.txt"]}')]] | stop=end_turn
+d: no answer, then a new user message instead of an answer
+[d paused] counter=0 [] | model told: [] 
+   raised TypeError: prompt_type=<class 'str'> | must resume from interrupt with list of interruptResponse's
+[d new message] counter=0 [] | model told: [] 
+[d resume with empty list] counter=0 [] | model told: [] 

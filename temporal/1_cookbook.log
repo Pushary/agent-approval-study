@@ -1,0 +1,24 @@
+Temporal CLI 1.11.0 (Server 1.33.0, UI 2.61.0)
+
+Temporal Server:      localhost:56917
+Temporal Persistence: in-memory
+Temporal Metrics:     http://localhost:56925/metrics
+[b] typed ('reject', 'Too risky') -> 'Sent rejection signal to workflow b-9903' | counter=0 | result: Action rejected. Reviewer notes: Too risky
+[a] typed ('approve', 'Looks good') -> 'Sent approval signal to workflow a-63c3' | counter=1 | result: Action completed successfully: Successfully executed
+[c-no] typed ('no',) -> "Decision must be 'approve' or 'reject'" | counter=0 | result: STILL WAITING
+[c-reject-note] typed ('reject', "no, don't") -> 'Sent rejection signal to workflow c-reject-note-deff' | counter=0 | result: Action rejected. Reviewer notes: no, don't
+[c-approve-with-no-note] typed ('approve', "no, don't") -> 'Sent approval signal to workflow c-approve-with-no-note-99e1' | counter=1 | result: Action completed successfully: Successfully executed
+[c-no-dont] typed ("no, don't",) -> "Decision must be 'approve' or 'reject'" | counter=0 | result: STILL WAITING
+Approval request timed out ({'attempt': 1, 'namespace': 'default', 'run_id': '01a2c6c7-1eee-7d2b-b6b6-f8993b646efd', 'task_queue': 'human-in-the-loop-task-queue', 'workflow_id': 'd-7ade', 'workflow_type': 'HumanInTheLoopWorkflow'})
+Approval request timed out ({'attempt': 1, 'namespace': 'default', 'run_id': '01a2c6c7-2cd0-76b2-b7cb-f2a76ec2fceb', 'task_queue': 'human-in-the-loop-task-queue', 'workflow_id': 'e2-713b', 'workflow_type': 'HumanInTheLoopWorkflow'})
+Received decision for wrong request ID: 7eed587c-3435-421d-8158-d7a2b31872c8, expected: a2fb69c2-bb15-4d4a-96cd-6f25370b8ff7 ({'attempt': 1, 'namespace': 'default', 'run_id': '01a2c6c7-389e-785c-b14e-eae7e37c2e1c', 'task_queue': 'human-in-the-loop-task-queue', 'workflow_id': 'e-wrong-id-7f58', 'workflow_type': 'HumanInTheLoopWorkflow'})
+Approval request timed out ({'attempt': 1, 'namespace': 'default', 'run_id': '01a2c6c7-389e-785c-b14e-eae7e37c2e1c', 'task_queue': 'human-in-the-loop-task-queue', 'workflow_id': 'e-wrong-id-7f58', 'workflow_type': 'HumanInTheLoopWorkflow'})
+[d] nobody answers, 3 s limit | result: Action cancelled: approval request timed out after 3 seconds | counter 0
+[d] late yes after the limit:  line 512, in _rpc_call
+    raise RPCError(message, RPCStatusCode(status), details)
+temporalio.service.RPCError: workflow execution already completed
+ | counter 0
+[e] two workflows, yes to one | counters 1 0 | Action cancelled: approval request timed out after 3 seconds
+[e] yes that carries another request's id | Action cancelled: approval request timed out after 3 seconds | counter 0
+[d] worker stopped while waiting; status RUNNING
+[d] new worker, then reject | Action rejected. Reviewer notes: no | counter 0

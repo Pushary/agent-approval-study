@@ -1,0 +1,14 @@
+[plain: resume {"approved":true}] counter=1 status=success {"output":"Email sent to alex@example.com"}
+[plain: resume {"approved":false}] counter=0 status=suspended ""
+[plain: resume {"approved":"no"}] counter=0 status=raised Invalid resume data:  - approved: Invalid input: expected boolean, received string
+[plain: resume "no"] counter=0 status=raised Invalid resume data:  - : Invalid input: expected object, received string
+[plain: resume "no, don't"] counter=0 status=raised Invalid resume data:  - : Invalid input: expected object, received string
+[plain: resume {}] counter=0 status=raised Invalid resume data:  - approved: Invalid input: expected boolean, received undefined
+[plain: resume undefined] counter=0 status=raised Invalid resume data:  - : Invalid input: expected object, received undefined
+[bail: resume {"approved":true}] counter=1 status=success {"output":"Email sent to alex@example.com"}
+[bail: resume {"approved":false}] counter=0 status=success {"reason":"User rejected the request."}
+[bail: resume {"approved":"no"}] counter=0 status=raised Invalid resume data:  - approved: Invalid input: expected boolean, received string
+[bail: resume "no"] counter=0 status=raised Invalid resume data:  - : Invalid input: expected object, received string
+[bail: resume "no, don't"] counter=0 status=raised Invalid resume data:  - : Invalid input: expected object, received string
+[bail: resume {}] counter=0 status=raised Invalid resume data:  - approved: Invalid input: expected boolean, received undefined
+[bail: resume undefined] counter=0 status=raised Invalid resume data:  - : Invalid input: expected object, received undefined

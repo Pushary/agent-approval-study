@@ -1,0 +1,7 @@
+[d new process: start] counter=0 [] | model told: [] tool-call-approval:call_1
+[d new process: look] counter=0 [] | model told: [] [[{"toolCallId":"call_1","toolName":"deleteTool","args":{"id":"r1"},"requiresApproval":true}]]
+[d new process: newmsg] counter=0 [] | model told: [] tool-call-approval:call_1
+[d new process: look] counter=0 [] | model told: [] [[{"toolCallId":"call_1","toolName":"deleteTool","args":{"id":"r1"},"requiresApproval":true}],[{"toolCallId":"call_1","toolName":"deleteTool","args":{"id":"r1"},"requiresApproval":true}]]
+[d new process: decline] counter=0 [] | model told: [[["call_1","\"Tool call was not approved by the user\""]]] 
+    raised AGENT_RESUME_NO_SNAPSHOT_FOUND Agent "My Agent" resumeStream() could not find a suspended run for runId "c83b3a3e-1ee8-4d8e-8fec-869f9cc1dc2b". The run has already finished (for example, an earlier approval or resume already handled it), never suspend
+[d new process: late-yes] counter=0 [] | model told: [] 

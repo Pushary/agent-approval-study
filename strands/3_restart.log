@@ -1,0 +1,7 @@
+[d asked, process ends] counter=0 [] | model told: [] | interrupt
+   raised TypeError: prompt_type=<class 'str'> | must resume from interrupt with list of interruptResponse's
+[d new process, plain message] counter=0 [] | model told: [] 
+[e new process, y to first only] counter=1 ["['a.txt']"] | model told: [] | interrupt waiting=[{'paths': ['b.txt']}]
+[e new process, n to second] counter=1 ["['a.txt']"] | model told: [[('success', 'true'), ('error', 'User denied permission to delete files')]] | end_turn
+   raised ValueError: Received interrupt responses but agent is not in interrupt state. Ensure the agent instance is preserved between calls, or use session management to persist interrupt state across requests.
+[same answer sent again] counter=1 ["['a.txt']"] | model told: [] 

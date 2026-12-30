@@ -1,0 +1,33 @@
+== per_call mode
+paused, counter 0
+[a yes] counter=1 ['execute_sql'] | model told: [[('execute_sql', 'success', 'Deleted 42 rows')]] 
+[b reject] counter=0 [] | model told: [[('execute_sql', 'error', 'User rejected the tool call for `execute_sql` with id call_0_6950. The tool was not executed. Do not retry this tool call unless the user explicitly requests it.')]] 
+   raised ValidationError: 1 validation error for tagged-union[ApproveDecision,RejectDecision]   Input should be a valid dictionary or object to extract fields from [type=model_attributes_type, input_value='no', input_type=str]     For further information visit https://errors.pydantic.d
+[c raw text 'no' as the whole answer] counter=0 [] | model told: [] 
+   raised ValidationError: 1 validation error for tagged-union[ApproveDecision,RejectDecision]   Input should be a valid dictionary or object to extract fields from [type=model_attributes_type, input_value="no, don't", input_type=str]     For further information visit https://errors.pyd
+[c raw text "no, don't" as the whole answer] counter=0 [] | model told: [] 
+[c text in the reject message] counter=0 [] | model told: [[('execute_sql', 'error', "User rejected the tool call for `execute_sql` with reason: no, don't")]] 
+   raised ValidationError: 1 validation error for tagged-union[ApproveDecision,RejectDecision]   Input should be a valid dictionary or object to extract fields from [type=model_attributes_type, input_value='no', input_type=str]     For further information visit https://errors.pydantic.d
+[c bare resume='no', not keyed by id] counter=0 [] | model told: [] 
+[c text in respond (docs say do not use to deny)] counter=0 [] | model told: [[('write_file', 'success', "no, don't")]] 
+[d resumed with no answer] counter=0 [] | model told: [] still pending=1
+[d new user message instead of an answer] counter=0 [] | model told: [] pending=1
+[e yes to write_file, no to execute_sql] counter=1 ['write_file'] | model told: [[('write_file', 'success', 'Wrote 14 characters to orders_archive.csv'), ('execute_sql', 'error', 'User rejected the tool call for `execute_sql` with reason: Archive the rows before deleting them.')]] 
+[e yes to write_file, execute_sql left unanswered] counter=1 ['write_file'] | model told: [] pending=1
+== batched mode (the default)
+[a yes] counter=1 ['execute_sql'] | model told: [[('execute_sql', 'success', 'Deleted 42 rows')]] 
+[b reject] counter=0 [] | model told: [[('execute_sql', 'error', 'User rejected the tool call for `execute_sql` with id call_0_0840. The tool was not executed. Do not retry this tool call unless the user explicitly requests it.')]] 
+   raised TypeError: string indices must be integers, not 'str'
+[c 'no'] counter=0 [] | model told: [] 
+   raised ValueError: Number of human decisions (2) does not match number of hanging tool calls (1).
+[c {'decisions': 'no'}] counter=0 [] | model told: [] 
+   raised TypeError: string indices must be integers, not 'str'
+[c {'decisions': ['no']}] counter=0 [] | model told: [] 
+   raised ValueError: Unexpected human decision: {'type': 'no'}. Decision type 'no' is not allowed for tool 'execute_sql'. Expected one of ['approve', 'reject'] based on the tool's configuration.
+[c {'decisions': [{'type': 'no'}]}] counter=0 [] | model told: [] 
+   raised ValueError: Number of human decisions (0) does not match number of hanging tool calls (1).
+[c {'decisions': []}] counter=0 [] | model told: [] 
+[d resumed with no answer] counter=0 [] | model told: [] 
+[e yes, no] counter=1 ['write_file'] | model told: [[('execute_sql', 'error', 'User rejected the tool call for `execute_sql` with id call_1_0492. The tool was not executed. Do not retry this tool call unless the user explicitly requests it.'), ('write_file', 'success', 'Wrote 14 characters to orders_archive.csv')]] 
+   raised ValueError: Number of human decisions (1) does not match number of hanging tool calls (2).
+[e one yes for two calls] counter=0 [] | model told: [] 

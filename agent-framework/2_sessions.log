@@ -1,0 +1,75 @@
+=== Tool Approval with Session ===
+
+User: Add a dentist appointment on March 15th
+
+Approval needed:
+  Function: add_to_calendar
+  Arguments: {"event_name": "one", "date": "d"}
+  Decision: Approved
+>>> EXECUTING: add_to_calendar(event_name='one', date='d')
+Agent: done
+
+[unchanged approval_example, one call] counter=1 ['one'] | model told: [[('c0', "Added 'one' to calendar on d")]] 
+=== Tool Rejection with Session ===
+
+User: Add a team meeting on December 20th
+
+Approval needed:
+  Function: add_to_calendar
+  Arguments: {"event_name": "one", "date": "d"}
+  Decision: Rejected
+Agent: done
+
+[unchanged rejection_example, one call] counter=0 [] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.')]] 
+=== Tool Approval with Session ===
+
+User: Add a dentist appointment on March 15th
+
+Approval needed:
+  Function: add_to_calendar
+  Arguments: {"event_name": "one", "date": "d"}
+  Decision: Approved
+
+Approval needed:
+  Function: add_to_calendar
+  Arguments: {"event_name": "two", "date": "d"}
+  Decision: Approved
+>>> EXECUTING: add_to_calendar(event_name='one', date='d')
+>>> EXECUTING: add_to_calendar(event_name='two', date='d')
+Agent: done
+
+[unchanged approval_example, two calls] counter=2 ['one', 'two'] | model told: [[('c0', "Added 'one' to calendar on d"), ('c1', "Added 'two' to calendar on d")]] 
+=== Tool Rejection with Session ===
+
+User: Add a team meeting on December 20th
+
+Approval needed:
+  Function: add_to_calendar
+  Arguments: {"event_name": "one", "date": "d"}
+  Decision: Rejected
+
+Approval needed:
+  Function: add_to_calendar
+  Arguments: {"event_name": "two", "date": "d"}
+  Decision: Rejected
+Agent: done
+
+[unchanged rejection_example, two calls] counter=0 [] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.'), ('c1', 'Error: Tool call invocation was rejected by user.')]] 
+[e yes to the first only] counter=0 [] | model told: [] | still asking 1
+[e then a plain message] counter=0 [] | model told: [] | still asking 1
+>>> EXECUTING: add_to_calendar(event_name='one', date='d')
+[e then no to the second] counter=1 ['one'] | model told: ["user 'hello' ['text']"] 
+[c/d plain text instead of an answer] counter=0 [] | model told: ['user "hello, no don\'t" [\'text\']'] 
+>>> EXECUTING: add_to_calendar(event_name='one', date='d')
+[d late yes] counter=1 ['one'] | model told: ['user "hello, no don\'t" [\'text\']'] 
+Ignored an approval response with id 'af-call-e3471179626b442e9d14e7c0e03afb36' because it did not match the active approval occurrence identity; the pending request was retained for retry.
+[same yes sent again] counter=1 ['one'] | model told: ['user "hello, no don\'t" [\'text\']'] 
+Ignored an approval response with id 'af-call-815b36a361e7419c8eae0c17bbf7865a' because it did not match the active approval occurrence identity; no pending approval request remains for it, because it was already answered or this session never issued it.
+[no, then a late yes] counter=0 [] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.')]] 
+[extra: approved='no' (a string, against the type)] counter=0 [] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.')]] 
+[extra: approved='false' (a string, against the type)] counter=0 [] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.')]] 
+[d asked, process ends] counter=0 [] | model told: [] 
+[d new process, hello] counter=0 [] | model told: ["user 'hello' ['text']"] 
+[d new process, no] counter=0 [] | model told: [[('c0', 'Error: Tool call invocation was rejected by user.')]] 
+>>> EXECUTING: add_to_calendar(event_name='one', date='d')
+[d new process, yes] counter=1 ['one'] | model told: [[('c0', "Added 'one' to calendar on d")]] 

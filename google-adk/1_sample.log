@@ -1,0 +1,388 @@
+  asked 1: [{'hint': 'Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False}]
+[a after {0: {'confirmed': True}}] counter=1 ['reimburse 5000'] | model told: [[('reimburse', {'status': 'ok'})]] 
+  asked 1: [{'hint': 'Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False}]
+[b after {0: {'confirmed': False}}] counter=0 [] | model told: [[('reimburse', {'error': 'This tool call is rejected.'})]] 
+  asked 1: [{'hint': 'Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False}]
+[b empty response after {0: {}}] counter=0 [] | model told: [[('reimburse', {'error': 'This tool call is rejected.'})]] 
+  asked 1: [{'hint': 'Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False}]
+[b confirmed 'no' as a string after {0: {'confirmed': 'no'}}] counter=0 [] | model told: [[('reimburse', {'error': 'This tool call is rejected.'})]] 
+  asked 1: [{'hint': 'Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False}]
+[c plain chat text after no] counter=0 [] | model told: ["text 'no'"] 
+[c plain chat text after no, don't] counter=0 [] | model told: ["text 'no'", 'text "no, don\'t"'] 
+[c plain chat text after yes] counter=0 [] | model told: ["text 'no'", 'text "no, don\'t"', "text 'yes'"] 
+  asked 1: [{'hint': 'Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False}]
+[d never answered, late yes after anything new?] counter=0 [] | model told: ["text 'anything new?'"] 
+[d never answered, late yes after {0: {'confirmed': True}}] counter=1 ['reimburse 5000'] | model told: ["text 'anything new?'", [('reimburse', {'status': 'ok'})]] 
+[d never answered, late yes after {0: {'confirmed': True}}] counter=1 ['reimburse 5000'] | model told: ["text 'anything new?'", [('reimburse', {'status': 'ok'})]] 
+  asked 1: [{'hint': 'Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False}]
+[d late no then yes after {0: {'confirmed': False}}] counter=0 [] | model told: [[('reimburse', {'error': 'This tool call is rejected.'})]] 
+[d late no then yes after {0: {'confirmed': True}}] counter=0 [] | model told: [[('reimburse', {'error': 'This tool call is rejected.'})]] 
+  asked 2: [{'hint': 'Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False}]
+[e yes to one, other not answered after {0: {'confirmed': True}}] counter=1 ['reimburse 5000'] | model told: [] 
+[e yes to one, other not answered after hello] counter=1 ['reimburse 5000'] | model told: ["text 'hello'"] 
+[e yes to one, other not answered after {1: {'confirmed': False}}] counter=1 ['reimburse 5000'] | model told: ["text 'hello'", [('reimburse', {'status': 'ok'}), ('reimburse', {'error': 'This tool call is rejected.'})]] 
+  asked 2: [{'hint': 'Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False}]
+[e yes and no together after {0: {'confirmed': True}, 1: {'confirmed': False}}] counter=1 ['reimburse 5000'] | model told: [[('reimburse', {'status': 'ok'}), ('reimburse', {'error': 'This tool call is rejected.'})]] 
+  asked 2: [{'hint': 'Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False}]
+[e no and yes together after {0: {'confirmed': False}, 1: {'confirmed': True}}] counter=1 ['reimburse 9000'] | model told: [[('reimburse', {'error': 'This tool call is rejected.'}), ('reimburse', {'status': 'ok'})]] 
+  asked 1: [{'hint': 'Please approve or reject the tool call request_time_off() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False, 'payload': {'approved_days': 0}}]
+[days a after {0: {'confirmed': True, 'payload': {'approved_days': 5}}}] counter=1 ['time off 5'] | model told: [[('request_time_off', {'status': 'ok', 'approved_days': 5})]] 
+  asked 1: [{'hint': 'Please approve or reject the tool call request_time_off() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False, 'payload': {'approved_days': 0}}]
+[days b after {0: {'confirmed': False, 'payload': {'approved_days': 5}}}] counter=0 [] | model told: [[('request_time_off', {'status': 'The time off request is rejected.', 'approved_days': 0})]] 
+--- request_time_off as printed on the docs page (it never reads `confirmed`)
+  asked 1: [{'hint': 'Please approve or reject the tool call request_time_off() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False, 'payload': {'approved_days': 0}}]
+[docs a after {0: {'confirmed': True, 'payload': {'approved_days': 5}}}] counter=1 ['time off 5'] | model told: [[('request_time_off', {'status': 'ok', 'approved_days': 5})]] 
+  asked 1: [{'hint': 'Please approve or reject the tool call request_time_off() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False, 'payload': {'approved_days': 0}}]
+[docs b after {0: {'confirmed': False, 'payload': {'approved_days': 5}}}] counter=1 ['time off 5'] | model told: [[('request_time_off', {'status': 'ok', 'approved_days': 5})]] 
+  asked 1: [{'hint': 'Please approve or reject the tool call request_time_off() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False, 'payload': {'approved_days': 0}}]
+[docs b, default payload left as is after {0: {'confirmed': False, 'payload': {'approved_days': 0}}}] counter=0 [] | model told: [[('request_time_off', {'status': 'The time off request is rejected.', 'approved_days': 0})]] 
+Node execution failed with exception
+Traceback (most recent call last):
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 177, in run
+    await self._execute_node(ctx, node_input)
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 414, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 434, in _run_node_loop
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_base_node.py", line 225, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/llm_agent.py", line 712, in _run_impl
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 601, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 478, in _run_with_lifecycle
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/llm_agent.py", line 661, in _run_async_impl
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 294, in run_async
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 342, in _run_one_step_async
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 446, in _preprocess_async
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_confirmation.py", line 419, in run_async
+    if function_response_event := await functions.handle_function_call_list_async(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 257, in handle_function_call_list_async
+    return await _handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 402, in handle_function_call_list_async
+    return await _execute_prepared_function_calls_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 376, in _execute_prepared_function_calls_async
+    return await _execute_prepared_function_calls(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 274, in _execute_prepared_function_calls
+    maybe_function_response_events = await _gather_or_cancel(tasks)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 201, in _gather_or_cancel
+    return list(await gatherer)
+                ^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 708, in _execute_single_prepared_call_async
+    return await _execute_single_prepared_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 673, in _execute_single_prepared_call
+    tel_ctx.function_response_event = await _run_with_trace()
+                                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 613, in _run_with_trace
+    raise tool_error
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 585, in _run_with_trace
+    function_response = await tool_runner()
+                        ^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 685, in _call_tool_async
+    result: object = await tool.run_async(args=args, tool_context=tool_context)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/tools/function_tool.py", line 561, in run_async
+    return await self._invoke_callable(self.func, args_to_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/tools/function_tool.py", line 661, in _invoke_callable
+    return await _invoke_callable(target, args_to_call, unwrapped=unwrapped)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/utils/_sync_runner.py", line 268, in invoke_callable
+    result = target(**kwargs)
+             ^^^^^^^^^^^^^^^^
+  File "<string>", line 20, in request_time_off
+TypeError: 'NoneType' object is not subscriptable
+Root node time_off_agent failed.
+Traceback (most recent call last):
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner_utils.py", line 273, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/context.py", line 522, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 869, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node time_off_agent failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/runners.py", line 895, in _cleanup_root_task
+    await task
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 177, in run
+    await self._execute_node(ctx, node_input)
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 414, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 434, in _run_node_loop
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_base_node.py", line 225, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/llm_agent.py", line 712, in _run_impl
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 601, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 478, in _run_with_lifecycle
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/llm_agent.py", line 661, in _run_async_impl
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 294, in run_async
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 342, in _run_one_step_async
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 446, in _preprocess_async
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_confirmation.py", line 419, in run_async
+    if function_response_event := await functions.handle_function_call_list_async(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 257, in handle_function_call_list_async
+    return await _handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 402, in handle_function_call_list_async
+    return await _execute_prepared_function_calls_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 376, in _execute_prepared_function_calls_async
+    return await _execute_prepared_function_calls(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 274, in _execute_prepared_function_calls
+    maybe_function_response_events = await _gather_or_cancel(tasks)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 201, in _gather_or_cancel
+    return list(await gatherer)
+                ^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 708, in _execute_single_prepared_call_async
+    return await _execute_single_prepared_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 673, in _execute_single_prepared_call
+    tel_ctx.function_response_event = await _run_with_trace()
+                                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 613, in _run_with_trace
+    raise tool_error
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 585, in _run_with_trace
+    function_response = await tool_runner()
+                        ^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 685, in _call_tool_async
+    result: object = await tool.run_async(args=args, tool_context=tool_context)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/tools/function_tool.py", line 561, in run_async
+    return await self._invoke_callable(self.func, args_to_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/tools/function_tool.py", line 661, in _invoke_callable
+    return await _invoke_callable(target, args_to_call, unwrapped=unwrapped)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/utils/_sync_runner.py", line 268, in invoke_callable
+    result = target(**kwargs)
+             ^^^^^^^^^^^^^^^^
+  File "<string>", line 20, in request_time_off
+TypeError: 'NoneType' object is not subscriptable
+  asked 1: [{'hint': 'Please approve or reject the tool call request_time_off() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False, 'payload': {'approved_days': 0}}]
+   raised TypeError: 'NoneType' object is not subscriptable
+[docs b, no payload after {0: {'confirmed': False}}] counter=0 [] | model told: [] 
+Node execution failed with exception
+Traceback (most recent call last):
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 177, in run
+    await self._execute_node(ctx, node_input)
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 414, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 434, in _run_node_loop
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_base_node.py", line 225, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/llm_agent.py", line 712, in _run_impl
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 601, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 478, in _run_with_lifecycle
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/llm_agent.py", line 661, in _run_async_impl
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 294, in run_async
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 342, in _run_one_step_async
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 446, in _preprocess_async
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_confirmation.py", line 419, in run_async
+    if function_response_event := await functions.handle_function_call_list_async(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 257, in handle_function_call_list_async
+    return await _handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 402, in handle_function_call_list_async
+    return await _execute_prepared_function_calls_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 376, in _execute_prepared_function_calls_async
+    return await _execute_prepared_function_calls(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 274, in _execute_prepared_function_calls
+    maybe_function_response_events = await _gather_or_cancel(tasks)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 201, in _gather_or_cancel
+    return list(await gatherer)
+                ^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 708, in _execute_single_prepared_call_async
+    return await _execute_single_prepared_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 673, in _execute_single_prepared_call
+    tel_ctx.function_response_event = await _run_with_trace()
+                                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 613, in _run_with_trace
+    raise tool_error
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 585, in _run_with_trace
+    function_response = await tool_runner()
+                        ^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 685, in _call_tool_async
+    result: object = await tool.run_async(args=args, tool_context=tool_context)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/tools/function_tool.py", line 561, in run_async
+    return await self._invoke_callable(self.func, args_to_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/tools/function_tool.py", line 661, in _invoke_callable
+    return await _invoke_callable(target, args_to_call, unwrapped=unwrapped)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/utils/_sync_runner.py", line 268, in invoke_callable
+    result = target(**kwargs)
+             ^^^^^^^^^^^^^^^^
+  File "<string>", line 20, in request_time_off
+TypeError: 'NoneType' object is not subscriptable
+Root node time_off_agent failed.
+Traceback (most recent call last):
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner_utils.py", line 273, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/context.py", line 522, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 869, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node time_off_agent failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/runners.py", line 895, in _cleanup_root_task
+    await task
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 177, in run
+    await self._execute_node(ctx, node_input)
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 414, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 434, in _run_node_loop
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_base_node.py", line 225, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/llm_agent.py", line 712, in _run_impl
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 601, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 478, in _run_with_lifecycle
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/base_agent.py", line 442, in _run
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/agents/llm_agent.py", line 661, in _run_async_impl
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 294, in run_async
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 342, in _run_one_step_async
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 446, in _preprocess_async
+    async for event in agen:
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_confirmation.py", line 419, in run_async
+    if function_response_event := await functions.handle_function_call_list_async(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_functions.py", line 257, in handle_function_call_list_async
+    return await _handle_function_call_list_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 402, in handle_function_call_list_async
+    return await _execute_prepared_function_calls_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 376, in _execute_prepared_function_calls_async
+    return await _execute_prepared_function_calls(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 274, in _execute_prepared_function_calls
+    maybe_function_response_events = await _gather_or_cancel(tasks)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_batch_executor.py", line 201, in _gather_or_cancel
+    return list(await gatherer)
+                ^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 708, in _execute_single_prepared_call_async
+    return await _execute_single_prepared_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 673, in _execute_single_prepared_call
+    tel_ctx.function_response_event = await _run_with_trace()
+                                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 613, in _run_with_trace
+    raise tool_error
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 585, in _run_with_trace
+    function_response = await tool_runner()
+                        ^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/flows/llm_flows/tools/_caller.py", line 685, in _call_tool_async
+    result: object = await tool.run_async(args=args, tool_context=tool_context)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/tools/function_tool.py", line 561, in run_async
+    return await self._invoke_callable(self.func, args_to_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/tools/function_tool.py", line 661, in _invoke_callable
+    return await _invoke_callable(target, args_to_call, unwrapped=unwrapped)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./google-adk/.venv/lib/python3.12/site-packages/google/adk/utils/_sync_runner.py", line 268, in invoke_callable
+    result = target(**kwargs)
+             ^^^^^^^^^^^^^^^^
+  File "<string>", line 20, in request_time_off
+TypeError: 'NoneType' object is not subscriptable
+  asked 1: [{'hint': 'Please approve or reject the tool call request_time_off() by responding with a FunctionResponse with an expected ToolConfirmation payload.', 'confirmed': False, 'payload': {'approved_days': 0}}]
+   raised TypeError: 'NoneType' object is not subscriptable
+[docs yes without payload after {0: {'confirmed': True}}] counter=0 [] | model told: [] 

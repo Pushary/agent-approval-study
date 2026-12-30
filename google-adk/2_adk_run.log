@@ -1,0 +1,50 @@
+== yes
+Running agent time_off_agent, type exit to exit.
+[user]: [time_off_agent]: (Paused for input...)
+[HITL confirm] Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.
+  Type "yes" to confirm, anything else to reject.
+[user]: [time_off_agent]: done
+[user]: 
+counter=1
+== no
+Running agent time_off_agent, type exit to exit.
+[user]: [time_off_agent]: (Paused for input...)
+[HITL confirm] Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.
+  Type "yes" to confirm, anything else to reject.
+[user]: [time_off_agent]: done
+[user]: 
+counter=0
+== no-dont
+Running agent time_off_agent, type exit to exit.
+[user]: [time_off_agent]: (Paused for input...)
+[HITL confirm] Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.
+  Type "yes" to confirm, anything else to reject.
+[user]: [time_off_agent]: done
+[user]: 
+counter=0
+== enter
+Running agent time_off_agent, type exit to exit.
+[user]: [time_off_agent]: (Paused for input...)
+[HITL confirm] Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.
+  Type "yes" to confirm, anything else to reject.
+[user]: [time_off_agent]: done
+[user]: 
+counter=0
+== keyboard-closed
+Running agent time_off_agent, type exit to exit.
+[user]: [time_off_agent]: (Paused for input...)
+[HITL confirm] Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.
+  Type "yes" to confirm, anything else to reject.
+[user]: 
+Aborted!
+counter=0
+== two-yes-then-no
+Running agent time_off_agent, type exit to exit.
+[user]: [time_off_agent]: (Paused for input...)
+[HITL confirm] Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.
+  Type "yes" to confirm, anything else to reject.
+[user]: [HITL confirm] Please approve or reject the tool call reimburse() by responding with a FunctionResponse with an expected ToolConfirmation payload.
+  Type "yes" to confirm, anything else to reject.
+[user]: [time_off_agent]: done
+[user]: 
+counter=1
